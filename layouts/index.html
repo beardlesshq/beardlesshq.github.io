@@ -54,13 +54,8 @@
 
     /* sections */
     .section { padding-top: var(--space-96); padding-bottom: var(--space-96); border-top: 1px solid var(--rule); }
-    .section-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-      gap: var(--space-24);
-      align-items: start;
-    }
-    .section-head h2 {
+    .section-head h2 { margin-top: var(--space-16); font-weight: 600; }
+    .section-head h2:not(.is-mail) {
       font-family: var(--font-display);
       font-weight: 600;
       font-size: clamp(32px, 5vw, 64px);
@@ -125,13 +120,12 @@
     .areas { list-style: none; border-top: 1px solid var(--rule-strong); }
     .area {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      grid-template-columns: var(--space-64) calc(50% - var(--space-64) - var(--space-24)) minmax(0, 1fr);
       gap: var(--space-24);
       align-items: baseline;
       padding: var(--space-24) 0;
       border-bottom: 1px solid var(--rule);
     }
-    .area-name { display: flex; gap: var(--space-24); align-items: baseline; }
     .area h3 {
       font-family: var(--font-display);
       font-weight: 600;
@@ -140,7 +134,6 @@
       letter-spacing: -0.02em;
     }
     .area p { color: var(--text-muted); font-size: 16px; line-height: 26px; }
-    .area-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-24); align-items: baseline; }
 
     /* contact */
     .mail {
@@ -156,7 +149,7 @@
       transition: background-size 0.5s var(--ease);
     }
     .mail:hover { background-size: 100% 4px; }
-    .contact-note { margin-top: var(--space-32); color: var(--text-muted); max-width: 52ch; font-size: 16px; line-height: 28px; }
+    .contact-note { margin-top: var(--space-24); color: var(--text-muted); max-width: 52ch; font-size: 16px; line-height: 28px; }
 
 
     @media (max-width: 760px) {
@@ -165,8 +158,8 @@
       .modes { grid-template-columns: 1fr; }
       .mode + .mode { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); margin-top: var(--space-24); }
       .section { padding-top: var(--space-64); padding-bottom: var(--space-64); }
-      .section-head, .area { grid-template-columns: 1fr; gap: var(--space-16); }
-      .area-row { grid-template-columns: 1fr; gap: var(--space-8); }
+      .area { grid-template-columns: var(--space-32) minmax(0, 1fr); gap: var(--space-8) var(--space-16); }
+      .area p { grid-column: 2; }
       .section-body { margin-top: var(--space-48); }
       .venture { min-height: 320px; padding: var(--space-24); }
     }
@@ -237,10 +230,8 @@
         {{ range $i, $a := hugo.Data.advisory.area }}
         <li class="area">
           <span class="label">{{ printf "%02d" (add $i 1) }}</span>
-          <div class="area-row">
-            <h3>{{ $a.name }}</h3>
-            <p>{{ $a.line }}</p>
-          </div>
+          <h3>{{ $a.name }}</h3>
+          <p>{{ $a.line }}</p>
         </li>
         {{ end }}
       </ol>
@@ -251,10 +242,9 @@
     <div class="wrap">
       <div class="section-head">
         <p class="label">03 / contact</p>
-        <h2 id="contact-title">say hello</h2>
+        <h2 id="contact-title" class="is-mail"><a class="mail" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></h2>
       </div>
-      <div class="section-body">
-        <a class="mail" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+      <div>
         <p class="contact-note">advisory engagements, venture ideas or a coffee in stockholm. one line is enough.</p>
       </div>
     </div>
