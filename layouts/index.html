@@ -202,7 +202,7 @@
         <h2 id="ventures-title">off the line</h2>
       </div>
       <div class="section-body ventures">
-        {{ range .Site.Data.ventures.venture }}
+        {{ range hugo.Data.ventures.venture }}
         <a class="venture" href="{{ partial "venture-url.html" (dict "url" .url "content" "card" "site" site) }}" rel="noopener">
           <div class="venture-tags label">
             {{ range .status }}
@@ -234,7 +234,7 @@
         <h2 id="advisory-title">what we advise on</h2>
       </div>
       <ol class="section-body areas">
-        {{ range $i, $a := .Site.Data.advisory.area }}
+        {{ range $i, $a := hugo.Data.advisory.area }}
         <li class="area">
           <span class="label">{{ printf "%02d" (add $i 1) }}</span>
           <div class="area-row">
