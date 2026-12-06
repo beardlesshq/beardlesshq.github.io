@@ -26,7 +26,7 @@ beardless.io — site for beardless hq, a technology advisory and dark factory i
 - `layouts/index.html` — homepage (hero, ventures, advisory, contact)
 - `layouts/404.html` — 404 page, same visual language
 - `layouts/partials/` — head (tokens + base CSS), header, footer
-- `data/ventures.toml` — ventures shown in the ventures section (add one here to ship it)
+- `data/ventures.toml` — ventures shown in the ventures section (add one here to ship it). Links get UTM tags via `partials/venture-url.html` and `venture_utm` in hugo.toml (utm_content = card or footer)
 - `data/advisory.toml` — advisory focus areas
 - `static/brand/` — logo SVGs (mark and wordmark: dark, light, mono); `static/favicon.svg`
 - `hugo.toml` — site config, params (description, email)

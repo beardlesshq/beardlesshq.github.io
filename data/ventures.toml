@@ -3,7 +3,7 @@
 
 [[venture]]
 name = "backlap"
-url = "https://backlap.com"
+url = "https://backlap.com/"
 domain = "backlap.com"
 status = ["live", "beta"]
 kind = "racing telemetry"

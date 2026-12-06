@@ -29,7 +29,7 @@
         <p class="label">ventures</p>
         <ul>
           {{ range .Site.Data.ventures.venture }}
-          <li><a href="{{ .url }}" rel="noopener">{{ .name }} ↗</a></li>
+          <li><a href="{{ partial "venture-url.html" (dict "url" .url "content" "footer" "site" site) }}" rel="noopener">{{ .name }} ↗</a></li>
           {{ end }}
         </ul>
       </div>
