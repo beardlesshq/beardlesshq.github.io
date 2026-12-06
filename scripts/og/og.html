@@ -17,6 +17,10 @@
   .grid { position: absolute; right: 72px; top: 64px; display: grid; grid-template-columns: repeat(5, 14px); gap: 14px; }
   .grid i { width: 14px; height: 14px; background: #262521; }
   .grid i.lit { background: #c9f04c; }
+  /* portrait (social feeds, 4:5): headline centred and larger */
+  @media (max-aspect-ratio: 1/1) {
+    h1 { top: 50%; transform: translateY(-50%); font-size: 168px; }
+  }
 </style>
 </head>
 <body>
