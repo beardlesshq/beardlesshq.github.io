@@ -1,3 +1,0 @@
-{{- /* venture url with utm tags. call with (dict "url" .url "content" "card" "site" site) */ -}}
-{{- $sep := cond (strings.Contains .url "?") "&" "?" -}}
-{{- return printf "%s%s%s&utm_content=%s" .url $sep .site.Params.venture_utm .content -}}

@@ -1,0 +1,74 @@
+/* vanilla-cookieconsent in the beardless system: natt ground, square, mono, signal for "on" */
+#cc-main {
+  --cc-font-family: var(--font-mono);
+  --cc-modal-border-radius: 0;
+  --cc-btn-border-radius: 0;
+  --cc-pm-toggle-border-radius: 0;
+  --cc-modal-margin: var(--space-24);
+  --cc-z-index: 50;
+
+  --cc-bg: var(--surface);
+  --cc-primary-color: var(--text);
+  --cc-secondary-color: var(--text-muted);
+  --cc-link-color: var(--text);
+  --cc-overlay-bg: rgba(10, 10, 8, 0.8);
+
+  --cc-btn-primary-bg: var(--text);
+  --cc-btn-primary-color: var(--ground);
+  --cc-btn-primary-border-color: var(--text);
+  --cc-btn-primary-hover-bg: var(--signal);
+  --cc-btn-primary-hover-color: var(--on-signal);
+  --cc-btn-primary-hover-border-color: var(--signal);
+
+  --cc-btn-secondary-bg: transparent;
+  --cc-btn-secondary-color: var(--text);
+  --cc-btn-secondary-border-color: var(--rule-strong);
+  --cc-btn-secondary-hover-bg: transparent;
+  --cc-btn-secondary-hover-color: var(--text);
+  --cc-btn-secondary-hover-border-color: var(--text);
+
+  --cc-separator-border-color: var(--rule);
+  --cc-toggle-on-bg: var(--signal);
+  --cc-toggle-on-knob-bg: var(--ground);
+  --cc-toggle-off-bg: var(--rule-strong);
+  --cc-toggle-off-knob-bg: var(--text);
+  --cc-toggle-enabled-icon-color: var(--ground);
+  --cc-toggle-disabled-icon-color: var(--ground);
+  --cc-toggle-readonly-bg: var(--rule);
+  --cc-toggle-readonly-knob-bg: var(--text-muted);
+  --cc-toggle-readonly-knob-icon-color: var(--rule);
+
+  --cc-section-category-border: var(--rule);
+  --cc-cookie-category-block-bg: transparent;
+  --cc-cookie-category-block-border: var(--rule);
+  --cc-cookie-category-block-hover-bg: var(--ground);
+  --cc-cookie-category-block-hover-border: var(--rule-strong);
+  --cc-cookie-category-expanded-block-bg: transparent;
+  --cc-cookie-category-expanded-block-hover-bg: var(--ground);
+  --cc-footer-bg: var(--surface);
+  --cc-footer-color: var(--text-muted);
+  --cc-footer-border-color: var(--rule);
+  --cc-webkit-scrollbar-bg: var(--rule);
+  --cc-webkit-scrollbar-hover-bg: var(--rule-strong);
+}
+
+#cc-main .cm,
+#cc-main .pm {
+  border: 1px solid var(--rule);
+  text-transform: lowercase;
+}
+
+#cc-main .cm__title,
+#cc-main .pm__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#cc-main .cm__btn,
+#cc-main .pm__btn {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+}

@@ -1,0 +1,17 @@
+{
+  "name": "beardless-io",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:nojs": "node scripts/check-nojs.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.13",
+    "posthog-js": "1.457.11",
+    "vanilla-cookieconsent": "3.3.1"
+  }
+}
