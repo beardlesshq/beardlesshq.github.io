@@ -15,6 +15,8 @@ export const site = {
   // appended to every venture link; utm_content is set per placement
   ventureUtm: 'utm_source=beardless.io&utm_medium=referral&utm_campaign=ventures',
   // PostHog project "beardless.io" (EU). The token is public by design.
+  // footer icons: name (aria-label), url, icon file in src/icons/
+  social: [{ name: 'github', url: 'https://github.com/beardlesshq', icon: 'github' }],
   posthog: {
     key: 'phc_w7AXqkpjyUTMTozKXjxZ6MBvSvwuhfCAjn2QqgdPxrNb',
     host: 'https://eu.i.posthog.com',

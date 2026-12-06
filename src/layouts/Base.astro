@@ -3,6 +3,8 @@ import { site } from '../data/site';
 import { ventures } from '../data/ventures';
 import { ventureUrl } from '../lib/venture-url';
 import markSvg from '../../public/brand/beardless-mark-dark.svg?raw';
+const icons = import.meta.glob<string>('../icons/*.svg', { query: '?raw', import: 'default', eager: true });
+const icon = (name: string) => icons[`../icons/${name}.svg`];
 
 interface Props {
   title: string;
@@ -75,6 +77,11 @@ const shareTitle = noindex ? title : 'beardless hq: we advise. the factory ships
           <span>beardless hq</span>
         </a>
         <p>technology advisory and dark factory.</p>
+        <ul class="social">
+          {site.social.map((s) => (
+            <li><a href={s.url} rel="noopener me" aria-label={`beardless hq on ${s.name}`} title={s.name}><Fragment set:html={icon(s.icon)} /></a></li>
+          ))}
+        </ul>
       </div>
       <div class="foot-col">
         <p class="label">company</p>
@@ -236,6 +243,10 @@ const shareTitle = noindex ? title : 'beardless hq: we advise. the factory ships
   }
   .foot-brand p { margin-top: var(--space-16); color: var(--text-muted); }
   .foot-col ul { list-style: none; margin-top: var(--space-16); }
+  .social { list-style: none; display: flex; gap: var(--space-16); margin-top: var(--space-24); }
+  .social a { display: block; color: var(--text-muted); transition: color 0.2s ease; }
+  .social a:hover { color: var(--signal); }
+  .social svg { display: block; }
   .foot-col li { color: var(--text-muted); }
   .foot-col a, .foot-row a { color: var(--text); transition: color 0.2s ease; }
   .foot-col a:hover { color: var(--signal); }
