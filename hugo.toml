@@ -1,8 +1,18 @@
 baseURL = 'https://beardless.io/'
-languageCode = 'en'
-title = 'Beardless'
+locale = 'en'
+title = 'beardless hq'
 disableKinds = ['taxonomy', 'term']
 
 [params]
-  description = 'Technology Advisory — Stockholm, Sweden'
+  description = 'technology advisory and dark factory, stockholm, sweden'
   email = 'hello@beardless.io'
+  location = 'stockholm — sweden'
+  # appended to every venture link; utm_content is set per placement
+  venture_utm = 'utm_source=beardless.io&utm_medium=referral&utm_campaign=ventures'
+
+[params.company]
+  legal_name = 'beardless ab'
+  org_number = '559078-7031'
+  vat_number = 'se559078703101'
+  street = 'yrkesvägen 15'
+  postcode = '122 31 enskede'
