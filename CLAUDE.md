@@ -33,7 +33,7 @@ beardless.io — site for beardless hq, a technology advisory and dark factory i
 - `src/data/advisory.ts` — advisory focus areas
 - `src/data/site.ts` — title, description, email, company details, PostHog key and host
 - `src/scripts/consent.ts`, `src/scripts/analytics.ts`, `src/styles/consent.css` — consent banner and PostHog
-- `public/` — static files copied as-is: `CNAME`, `favicon.svg`, `og.png`, `apple-touch-icon.png`, `brand/` logo SVGs
+- `public/` — static files copied as-is: `CNAME`, `favicon.svg`, `og.png`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml` (hand-written: add any new indexable page to it), `brand/` logo SVGs
 - `scripts/og.mjs` + `scripts/og/og.html` — renders the share image and touch icon with Playwright
 - `.github/workflows/static.yml` — build and deploy; `validate.yml` — HTML validation and the no-inline-JS check
 
