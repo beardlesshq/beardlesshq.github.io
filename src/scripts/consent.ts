@@ -23,7 +23,7 @@ CookieConsent.run({
   },
   revision: 0,
   guiOptions: {
-    consentModal: { layout: 'box', position: 'bottom left', equalWeightButtons: true, flipButtons: false },
+    consentModal: { layout: 'bar inline', position: 'bottom', equalWeightButtons: true, flipButtons: false },
     preferencesModal: { layout: 'box', equalWeightButtons: true, flipButtons: false },
   },
   categories: {
@@ -37,15 +37,15 @@ CookieConsent.run({
     translations: {
       en: {
         consentModal: {
-          title: 'cookies, briefly',
+          title: 'cookies',
           description:
             'we would like to count visits with posthog (eu) to see what works. nothing is stored until you say yes.',
           acceptAllBtn: 'accept',
           acceptNecessaryBtn: 'decline',
-          showPreferencesBtn: 'choose',
+          showPreferencesBtn: 'settings',
         },
         preferencesModal: {
-          title: 'cookie preferences',
+          title: 'cookie settings',
           acceptAllBtn: 'accept all',
           acceptNecessaryBtn: 'decline all',
           savePreferencesBtn: 'save',
