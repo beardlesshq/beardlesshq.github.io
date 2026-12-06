@@ -1,0 +1,279 @@
+---
+import { site } from '../data/site';
+import { ventures } from '../data/ventures';
+import { ventureUrl } from '../lib/venture-url';
+import markSvg from '../../public/brand/beardless-mark-dark.svg?raw';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+const { title, description = site.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+const ogImage = new URL('/og.png', Astro.site);
+const shareTitle = noindex ? title : 'beardless hq: we advise. the factory ships.';
+---
+<!DOCTYPE html>
+<html lang="en" data-posthog-key={site.posthog.key} data-posthog-host={site.posthog.host} data-posthog-ui-host={site.posthog.uiHost}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a08">
+  <meta name="color-scheme" content="dark">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical.href}>}
+  <meta property="og:site_name" content="beardless hq">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content={canonical.href}>
+  <meta property="og:title" content={shareTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={ogImage.href}>
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="beardless hq. we advise. the factory ships. advisory and dark factory, stockholm.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={shareTitle}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage.href}>
+  <meta name="twitter:image:alt" content="beardless hq. we advise. the factory ships.">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <slot name="head" />
+</head>
+
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="beardless hq, home">
+      <Fragment set:html={markSvg} />
+      <span>beardless hq</span>
+    </a>
+    <nav class="nav label" aria-label="sections">
+      <a href="/#ventures">ventures</a>
+      <a href="/#advisory">advisory</a>
+      <a href="/#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<slot />
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="beardless hq, home">
+          <Fragment set:html={markSvg} />
+          <span>beardless hq</span>
+        </a>
+        <p>technology advisory and dark factory.</p>
+      </div>
+      <div class="foot-col">
+        <p class="label">company</p>
+        <ul>
+          <li>{site.company.legalName}</li>
+          <li>org.nr {site.company.orgNumber}</li>
+          <li>vat {site.company.vatNumber}</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <p class="label">contact</p>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>{site.company.street}</li>
+          <li>{site.company.postcode}</li>
+          <li>{site.company.country}</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <p class="label">ventures</p>
+        <ul>
+          {ventures.map((v) => (
+            <li><a href={ventureUrl(v.url, 'footer')} rel="noopener" data-venture={v.name}>{v.name} ↗</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="foot-row label">
+      <span>© {year} {site.company.legalName}</span>
+      <button type="button" class="cookie-link" data-cc="show-preferencesModal" hidden>cookies</button>
+      <span>made with ❤️ in gamla enskede</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import '../scripts/consent';
+</script>
+</body>
+</html>
+
+<style is:global>
+  /* beardless design system: tokens */
+  :root {
+    --natt: #0a0a08;
+    --kol: #131311;
+    --skiffer: #262521;
+    --grus: #5a5550;
+    --tenn: #8f8980;
+    --sno: #e8e4df;
+    --lav: #c9f04c;
+
+    --ground: var(--natt);
+    --surface: var(--kol);
+    --text: var(--sno);
+    --text-muted: var(--tenn);
+    --rule: var(--skiffer);
+    --rule-strong: var(--grus);
+    --signal: var(--lav);
+    --on-signal: var(--natt);
+
+    --font-display: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+    --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px;
+    --space-24: 24px; --space-32: 32px; --space-48: 48px; --space-64: 64px;
+    --space-96: 96px; --space-128: 128px; --space-192: 192px;
+
+    --gutter: clamp(20px, 4vw, 48px);
+    --measure: 1360px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: var(--space-96); }
+
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 24px;
+    text-transform: lowercase;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+  ::selection { background: var(--signal); color: var(--on-signal); }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+
+  /* label: indices, tags, nav, meta */
+  .label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+  }
+
+  /* signal: the one light that is on */
+  .signal {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--signal);
+    flex: none;
+  }
+  .signal.is-live { animation: pulse 2.4s steps(1) infinite; }
+  @keyframes pulse { 0%, 70% { opacity: 1; } 71%, 100% { opacity: 0.25; } }
+
+  /* header */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(10, 10, 8, 0.86);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding-top: env(safe-area-inset-top);
+  }
+  .top .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+    height: 64px;
+  }
+  .brand { display: flex; align-items: center; gap: var(--space-12); }
+  .brand svg { width: 28px; height: 28px; display: block; }
+  .brand span {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.02em;
+  }
+  .nav { display: flex; gap: var(--space-32); }
+  .nav a { transition: color 0.2s ease; }
+  .nav a:hover { color: var(--text); }
+
+  /* footer */
+  .foot { border-top: 1px solid var(--rule); padding-top: var(--space-64); padding-bottom: max(var(--space-32), env(safe-area-inset-bottom)); }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+    gap: var(--space-32) var(--space-24);
+  }
+  .foot-brand p { margin-top: var(--space-16); color: var(--text-muted); }
+  .foot-col ul { list-style: none; margin-top: var(--space-16); }
+  .foot-col li { color: var(--text-muted); }
+  .foot-col a, .foot-row a { color: var(--text); transition: color 0.2s ease; }
+  .foot-col a:hover { color: var(--signal); }
+  .foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-8) var(--space-24);
+    margin-top: var(--space-64);
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--rule);
+  }
+  @media (max-width: 760px) {
+    .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .foot-brand { grid-column: 1 / -1; }
+    .foot .brand span { display: inline; }
+  }
+
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* cookie preferences link: shown only when JS runs */
+  .cookie-link {
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--text-muted);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-transform: lowercase;
+  }
+  .cookie-link:hover { color: var(--text); }
+</style>
