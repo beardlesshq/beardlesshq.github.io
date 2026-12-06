@@ -117,6 +117,33 @@
     .nav a { transition: color 0.2s ease; }
     .nav a:hover { color: var(--text); }
 
+    /* footer */
+    .foot { border-top: 1px solid var(--rule); padding-top: var(--space-64); padding-bottom: max(var(--space-32), env(safe-area-inset-bottom)); }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+      gap: var(--space-32) var(--space-24);
+    }
+    .foot-brand p { margin-top: var(--space-16); color: var(--text-muted); }
+    .foot-col ul { list-style: none; margin-top: var(--space-16); }
+    .foot-col li { color: var(--text-muted); }
+    .foot-col a, .foot-row a { color: var(--text); transition: color 0.2s ease; }
+    .foot-col a:hover { color: var(--signal); }
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-8) var(--space-24);
+      margin-top: var(--space-64);
+      padding-top: var(--space-24);
+      border-top: 1px solid var(--rule);
+    }
+    @media (max-width: 760px) {
+      .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .foot-brand { grid-column: 1 / -1; }
+      .foot .brand span { display: inline; }
+    }
+
     @keyframes arrive {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }

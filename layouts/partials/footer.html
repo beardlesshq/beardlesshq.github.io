@@ -1,10 +1,40 @@
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-mark" aria-hidden="true">{{ readFile "static/brand/beardless-wordmark-dark.svg" | safeHTML }}</div>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="/" aria-label="beardless hq, home">
+          {{ readFile "static/brand/beardless-mark-dark.svg" | safeHTML }}
+          <span>beardless hq</span>
+        </a>
+        <p>technology advisory and dark factory.</p>
+      </div>
+      <div class="foot-col">
+        <p class="label">company</p>
+        <ul>
+          <li>{{ .Site.Params.company.legal_name }}</li>
+          <li>org.nr {{ .Site.Params.company.org_number }}</li>
+          <li>vat {{ .Site.Params.company.vat_number }}</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <p class="label">contact</p>
+        <ul>
+          <li><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></li>
+          <li>{{ .Site.Params.location }}</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <p class="label">ventures</p>
+        <ul>
+          {{ range .Site.Data.ventures.venture }}
+          <li><a href="{{ .url }}" rel="noopener">{{ .name }} ↗</a></li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
     <div class="foot-row label">
-      <span>© {{ now.Year }} beardless hq</span>
-      <span>{{ .Site.Params.location }}</span>
-      <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+      <span>© {{ now.Year }} {{ .Site.Params.company.legal_name }}</span>
+      <span>made in stockholm. zero javascript.</span>
     </div>
   </div>
 </footer>
