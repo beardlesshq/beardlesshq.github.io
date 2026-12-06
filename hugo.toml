@@ -1,8 +1,9 @@
 baseURL = 'https://beardless.io/'
 languageCode = 'en'
-title = 'Beardless'
+title = 'beardless hq'
 disableKinds = ['taxonomy', 'term']
 
 [params]
-  description = 'Technology Advisory — Stockholm, Sweden'
+  description = 'technology advisory and dark factory, stockholm, sweden'
   email = 'hello@beardless.io'
+  location = 'stockholm — sweden'

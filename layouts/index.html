@@ -1,112 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#060604">
-  <title>{{ .Site.Title }}</title>
+  <title>{{ .Site.Title }}: advisory and dark factory</title>
   <meta name="description" content="{{ .Site.Params.description }}">
   <meta property="og:title" content="{{ .Site.Title }}">
   <meta property="og:description" content="{{ .Site.Params.description }}">
   <meta property="og:url" content="{{ .Site.BaseURL }}">
   <meta property="og:type" content="website">
   <link rel="canonical" href="{{ .Site.BaseURL }}">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' x='22' font-size='80' font-family='system-ui,sans-serif' font-weight='700' fill='%23e8e4df'%3Eb%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&amp;family=DM+Mono:wght@400&amp;display=swap" rel="stylesheet">
+{{ partial "head.html" . }}
   <style>
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    /* hero */
+    .hero { padding-top: clamp(64px, 14vh, 160px); padding-bottom: clamp(64px, 12vh, 128px); }
+    .hero > * { animation: arrive 1.2s var(--ease) both; }
+    .hero > :nth-child(2) { animation-delay: 0.08s; }
+    .hero > :nth-child(3) { animation-delay: 0.16s; }
+    .hero > :nth-child(4) { animation-delay: 0.24s; }
+    .eyebrow { display: flex; align-items: center; gap: var(--space-12); }
+    .hero h1 {
+      margin-top: var(--space-32);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(48px, 10.4vw, 152px);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
     }
-
-    :root {
-      --bg: #0a0a08;
-      --fg: #e8e4df;
-      --muted: #5a5550;
+    .hero h1 em { font-style: normal; color: var(--text-muted); }
+    .lede {
+      margin-top: var(--space-48);
+      max-width: 52ch;
+      font-size: 16px;
+      line-height: 28px;
+      color: var(--text-muted);
     }
+    .lede strong { font-weight: 400; color: var(--text); }
+    .modes {
+      margin-top: var(--space-64);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+    }
+    .mode { padding: var(--space-24) var(--space-24) 0 0; }
+    .mode + .mode { padding-left: var(--space-24); border-left: 1px solid var(--rule); }
+    .mode h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 24px;
+      letter-spacing: -0.01em;
+      margin-top: var(--space-8);
+    }
+    .mode p { margin-top: var(--space-8); color: var(--text-muted); max-width: 40ch; }
 
-    body {
-      background: var(--bg);
-      color: var(--fg);
-      min-height: 100dvh;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    /* sections */
+    .section { padding-top: var(--space-96); padding-bottom: var(--space-96); border-top: 1px solid var(--rule); }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      gap: var(--space-24);
+      align-items: start;
+    }
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(32px, 5vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+    }
+    .section-body { margin-top: var(--space-64); }
+
+    /* ventures */
+    .ventures {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+      gap: var(--space-24);
+    }
+    .venture {
+      position: relative;
       display: flex;
+      flex-direction: column;
+      min-height: 360px;
+      padding: var(--space-32);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      transition: border-color 0.3s ease, transform 0.5s var(--ease);
+    }
+    a.venture:hover { border-color: var(--signal); transform: translateY(-4px); }
+    .venture-tags { display: flex; gap: var(--space-8); flex-wrap: wrap; }
+    .tag {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-family: 'DM Mono', monospace;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      gap: var(--space-8);
+      height: 28px;
+      padding: 0 var(--space-12);
+      border: 1px solid var(--rule-strong);
+      color: var(--text);
     }
-
-    main {
-      text-align: center;
-      padding: 2rem;
-      animation: arrive 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    h1 {
-      font-family: 'Syne', system-ui, sans-serif;
-      font-weight: 700;
-      font-size: clamp(1.8rem, 6vw, 3.2rem);
-      letter-spacing: 0.08em;
+    .tag .signal { width: 6px; height: 6px; }
+    .venture h3 {
+      margin-top: auto;
+      padding-top: var(--space-64);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(40px, 5vw, 64px);
       line-height: 1;
-      text-transform: lowercase;
+      letter-spacing: -0.03em;
     }
-
-    .location {
-      font-family: 'Syne', system-ui, sans-serif;
-      font-weight: 700;
-      font-size: clamp(0.55rem, 1.8vw, 0.75rem);
-      letter-spacing: 0.28em;
-      color: var(--muted);
-      text-transform: lowercase;
-      margin-top: 0.35rem;
+    .venture p { margin-top: var(--space-16); color: var(--text-muted); max-width: 44ch; }
+    .venture-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-16);
+      margin-top: var(--space-32);
+      padding-top: var(--space-16);
+      border-top: 1px solid var(--rule);
     }
+    .venture-meta .go { color: var(--text); transition: transform 0.3s var(--ease); }
+    a.venture:hover .go { transform: translateX(4px); color: var(--signal); }
+    .venture.is-next { background: transparent; border-style: dashed; border-color: var(--rule-strong); }
+    .venture.is-next h3 { color: var(--text-muted); }
 
-    .email {
+    /* advisory */
+    .areas { list-style: none; border-top: 1px solid var(--rule-strong); }
+    .area {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+      gap: var(--space-24);
+      align-items: baseline;
+      padding: var(--space-24) 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .area-name { display: flex; gap: var(--space-24); align-items: baseline; }
+    .area h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .area p { color: var(--text-muted); font-size: 16px; line-height: 26px; }
+    .area-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-24); align-items: baseline; }
+
+    /* contact */
+    .mail {
       display: inline-block;
-      margin-top: 1.6rem;
-      font-size: 0.7rem;
-      letter-spacing: 0.1em;
-      color: var(--fg);
-      text-decoration: none;
-      transition: opacity 0.3s ease;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(30px, 7.4vw, 104px);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      overflow-wrap: anywhere;
+      background: linear-gradient(var(--signal), var(--signal)) 0 100% / 0 4px no-repeat;
+      padding-bottom: var(--space-8);
+      transition: background-size 0.5s var(--ease);
     }
+    .mail:hover { background-size: 100% 4px; }
+    .contact-note { margin-top: var(--space-32); color: var(--text-muted); max-width: 52ch; font-size: 16px; line-height: 28px; }
 
-    .email:hover {
-      opacity: 0.6;
+    /* footer */
+    .foot { border-top: 1px solid var(--rule); padding-top: var(--space-64); padding-bottom: max(var(--space-32), env(safe-area-inset-bottom)); }
+    .foot-mark svg { display: block; width: 100%; height: auto; }
+    .foot-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-8) var(--space-24);
+      margin-top: var(--space-32);
     }
+    .foot-row a:hover { color: var(--text); }
 
-    .focus {
-      font-size: 0.6rem;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      margin-top: 2rem;
-      line-height: 1.8;
-    }
-
-    @keyframes arrive {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    @media (max-width: 760px) {
+      .nav { gap: var(--space-16); }
+      .brand span { display: none; }
+      .modes { grid-template-columns: 1fr; }
+      .mode + .mode { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); margin-top: var(--space-24); }
+      .section { padding-top: var(--space-64); padding-bottom: var(--space-64); }
+      .section-head, .area { grid-template-columns: 1fr; gap: var(--space-16); }
+      .area-row { grid-template-columns: 1fr; gap: var(--space-8); }
+      .section-body { margin-top: var(--space-48); }
+      .venture { min-height: 320px; padding: var(--space-24); }
     }
   </style>
 </head>
 
 <body>
-  <main>
-    <h1>beardless hq</h1>
-    <p class="location">stockholm — sweden</p>
-    <a class="email" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
-    <p class="focus">ai · digital transformation · digital commerce · product · devops</p>
-  </main>
+{{ partial "header.html" . }}
+
+<main>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="eyebrow label"><span class="signal is-live" aria-hidden="true"></span>advisory / dark factory · {{ .Site.Params.location }}</p>
+    <h1 id="hero-title">we advise.<br><em>the factory</em> ships.</h1>
+    <p class="lede"><strong>beardless hq</strong> is a technology advisory and a dark factory. senior advice for teams that build, and a lights-out line of agents that ships our own ventures.</p>
+    <div class="modes">
+      <div class="mode">
+        <p class="label">a / advisory</p>
+        <h2>advice from people who still ship</h2>
+        <p>ai, transformation, commerce, product and devops. hands on, no fluff.</p>
+      </div>
+      <div class="mode">
+        <p class="label">b / dark factory</p>
+        <h2>software built with the lights out</h2>
+        <p>agents do the line work. we design the line, set the bar and own what leaves it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ventures" aria-labelledby="ventures-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">01 / ventures</p>
+        <h2 id="ventures-title">off the line</h2>
+      </div>
+      <div class="section-body ventures">
+        {{ range .Site.Data.ventures.venture }}
+        <a class="venture" href="{{ .url }}" rel="noopener">
+          <div class="venture-tags label">
+            {{ range .status }}
+            <span class="tag">{{ if eq . "live" }}<span class="signal is-live" aria-hidden="true"></span>{{ end }}{{ . }}</span>
+            {{ end }}
+          </div>
+          <h3>{{ .name }}</h3>
+          <p>{{ .summary }}</p>
+          <div class="venture-meta label">
+            <span>{{ .kind }}</span>
+            <span class="go">{{ .domain }} ↗</span>
+          </div>
+        </a>
+        {{ end }}
+        <div class="venture is-next">
+          <div class="venture-tags label"><span class="tag">on the line</span></div>
+          <h3>next</h3>
+          <p>the factory is running. the next venture ships when it clears the bar.</p>
+          <div class="venture-meta label"><span>tbc</span><span>—</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="advisory" aria-labelledby="advisory-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">02 / advisory</p>
+        <h2 id="advisory-title">what we advise on</h2>
+      </div>
+      <ol class="section-body areas">
+        {{ range $i, $a := .Site.Data.advisory.area }}
+        <li class="area">
+          <span class="label">{{ printf "%02d" (add $i 1) }}</span>
+          <div class="area-row">
+            <h3>{{ $a.name }}</h3>
+            <p>{{ $a.line }}</p>
+          </div>
+        </li>
+        {{ end }}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="label">03 / contact</p>
+        <h2 id="contact-title">say hello</h2>
+      </div>
+      <div class="section-body">
+        <a class="mail" href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+        <p class="contact-note">advisory engagements, venture ideas or a coffee in stockholm. one line is enough.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+{{ partial "footer.html" . }}
 </body>
 </html>

@@ -1,0 +1,10 @@
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mark" aria-hidden="true">{{ readFile "static/brand/beardless-wordmark-dark.svg" | safeHTML }}</div>
+    <div class="foot-row label">
+      <span>© {{ now.Year }} beardless hq</span>
+      <span>{{ .Site.Params.location }}</span>
+      <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+    </div>
+  </div>
+</footer>

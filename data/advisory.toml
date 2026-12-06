@@ -1,0 +1,21 @@
+# Advisory focus areas, in display order.
+
+[[area]]
+name = "ai"
+line = "agents, evals and getting models into production."
+
+[[area]]
+name = "digital transformation"
+line = "operating models and platforms that outlast the slide deck."
+
+[[area]]
+name = "digital commerce"
+line = "storefronts, checkout and the plumbing behind them."
+
+[[area]]
+name = "product"
+line = "discovery, roadmaps and the discipline to say no."
+
+[[area]]
+name = "devops"
+line = "pipelines, platforms and infrastructure that stays boring."
