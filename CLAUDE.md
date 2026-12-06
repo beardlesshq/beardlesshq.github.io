@@ -9,7 +9,7 @@ beardless.io — site for beardless hq, a technology advisory and dark factory i
 - Astro, static output (`astro.config.mjs`). CSS is inlined into every page (`build.inlineStylesheets: 'always'`); shared tokens and base CSS live in `src/layouts/Base.astro`.
 - The site must work fully with JavaScript off. One bundled module script (`src/scripts/consent.ts`) runs the cookie banner; its CSS is injected by the script, so no-JS visitors get neither. No inline scripts, no inline handlers (`npm run check:nojs` enforces this).
 - Consent: vanilla-cookieconsent (MIT), categories necessary and analytics.
-- Analytics: PostHog EU, project "beardless.io" (id 385379). posthog-js is dynamically imported only after analytics consent. Bare minimum: page views, page leaves and a `venture_click` event. No autocapture, recordings, surveys or flags.
+- Analytics: PostHog EU, project "beardless.io" (id 385379). posthog-js is dynamically imported only after analytics consent. Bare minimum: page views, page leaves and `venture_click` and `contact_click` events. No autocapture, recordings, surveys or flags.
 - Cookies and storage are structured and start with `_bless`: the consent cookie is `_bless_consent`. PostHog keeps nothing in cookies (localStorage key `ph_bless`, cleared on withdrawal). Nothing is stored or sent before consent.
 - Fonts: Familjen Grotesk 600 (brand/headings), IBM Plex Mono 400/500 (details, body, labels) via Google Fonts. Both SIL OFL 1.1.
 - GitHub Actions builds and deploys on push to main
