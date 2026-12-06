@@ -12,3 +12,5 @@ disableKinds = ['taxonomy', 'term']
   legal_name = 'beardless ab'
   org_number = '559078-7031'
   vat_number = 'se559078703101'
+  street = 'yrkesvägen 15'
+  postcode = '122 31 enskede'

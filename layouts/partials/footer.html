@@ -20,7 +20,9 @@
         <p class="label">contact</p>
         <ul>
           <li><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></li>
-          <li>{{ .Site.Params.location }}</li>
+          <li>{{ .Site.Params.company.street }}</li>
+          <li>{{ .Site.Params.company.postcode }}</li>
+          <li>sweden</li>
         </ul>
       </div>
       <div class="foot-col">
