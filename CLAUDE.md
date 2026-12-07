@@ -11,7 +11,7 @@ beardless.io — site for beardless hq, a technology advisory and dark factory i
 - Consent: vanilla-cookieconsent (MIT), categories necessary and analytics.
 - Analytics: PostHog EU, project "beardless.io" (id 385379). posthog-js is dynamically imported only after analytics consent. Bare minimum: page views, page leaves and `venture_click` and `contact_click` events. No autocapture, recordings, surveys or flags.
 - Cookies and storage are structured and start with `_bless`: the consent cookie is `_bless_consent`. PostHog keeps nothing in cookies (localStorage key `ph_bless`, cleared on withdrawal). Nothing is stored or sent before consent.
-- Fonts: Familjen Grotesk 600 (brand/headings), IBM Plex Mono 400/500 (details, body, labels) via Google Fonts. Both SIL OFL 1.1.
+- Fonts: Familjen Grotesk 600 (brand/headings), IBM Plex Mono 400/500 (details, body, labels), self-hosted in `public/fonts/` (latin and latin-ext WOFF2 subsets from Google Fonts, `@font-face` in `src/layouts/Base.astro`, the heading and body latin files preloaded). Both SIL OFL 1.1, licences next to the files. No request leaves the site for fonts.
 - GitHub Actions builds and deploys on push to main
 
 ## Design principles
@@ -33,7 +33,7 @@ beardless.io — site for beardless hq, a technology advisory and dark factory i
 - `src/data/advisory.ts` — advisory focus areas
 - `src/data/site.ts` — title, description, email, company details, PostHog key and host
 - `src/scripts/consent.ts`, `src/scripts/analytics.ts`, `src/styles/consent.css` — consent banner and PostHog
-- `public/` — static files copied as-is: `CNAME`, `favicon.svg`, `og.png`, `apple-touch-icon.png`, `robots.txt`, `sitemap.xml` (hand-written: add any new indexable page to it), `brand/` logo SVGs
+- `public/` — static files copied as-is: `CNAME`, `favicon.svg`, `og.png`, `apple-touch-icon.png`, `fonts/` (WOFF2 and OFL licences), `robots.txt`, `sitemap.xml` (hand-written: add any new indexable page to it), `brand/` logo SVGs
 - `scripts/og.mjs` + `scripts/og/og.html` — renders the share image and touch icon with Playwright
 - `.github/workflows/static.yml` — build and deploy; `validate.yml` — HTML validation and the no-inline-JS check
 
